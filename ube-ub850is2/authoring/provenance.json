@@ -1,0 +1,41 @@
+{
+  "reference": "UBE Machinery UB850iS2 cold-chamber die casting machine (8,500 kN, toggle clamp, die stroke 760 mm, plunger stroke 750 mm)",
+  "inspected": "2026-11-21",
+  "sources": [
+    {
+      "url": "https://www.ubemachinery.co.jp/product/diecast/pdf/ub-is2/catalogue_UB-iS2_E.pdf",
+      "use": "UB-iS2 Series catalogue (English edition) — numbers only. Main Specifications, the UB850iS2 column: die plate 1400 x 1452, 931 x 931 between the tie bars, die stroke 760, die thickness 400 to 950, ejector stroke 125, 646 from the moving platen to the ejection plate, plunger stroke 750, tip projection stroke 355, shot position -250, plunger tips 80 / 90 / 100 (90 the standard), injection speed 0.02 to 7.0 m/s, mass 35,000 kg. Dimensional Diagram, the UB850iS2 row: B 9059, C 3609, E 1400, F 4135, H 3850, M 906, N 1372, and the control panel's 1600 x 540 written on the plan. Die Mounting Dimensional Diagram, the UB850iS2 views: fixed platen 1485 x 1440.5 with 194.5 under it, moving platen 1452 x 1400 with 60 under it, tie bars 1111 apart, T-slot lines 300 either side of the centre and 100 / 300 above and below it, 38 mm ejector holes, a 200 mm circle at the sleeve. The catalogue's drawings, views and photographs are not reproduced; what each letter of the dimension table measures is read off its figure"
+    },
+    {
+      "url": "https://huggingface.co/datasets/botrail/botrail-catalog",
+      "use": "ube_machinery/ub-is2/ub850is2 (kind: spec, CC0 figures): the same catalogue figures as a pack, its reading of the dimension letters, the derived machine centre 1650 mm over the floor (E + 250) and tie-bar diameter 180 mm (1111 - 931), and its estimated platen thicknesses 250 and 515 mm"
+    },
+    {
+      "url": "https://github.com/botrail/botrail",
+      "use": "bt.parts.die_casting_machine — the envelope a cell is checked against, which this picture is drawn to stand inside. Its design values, none of them published by the maker: the bed 1600 wide with its top at 730 and starting 1000 behind the die-mounting face, the toggle end from 2325 (the thickest die opened by the die stroke, the moving platen, 100 more), the covers' top at 2450, the injection end 900 wide and 1750 high, a 440 mm accumulator standing 750 from the injection end and 300 to the helper's side, the sleeve as a 150 mm cylinder, tie bars from 220 behind the fixed platen to 600 into the toggle end, the control panel 1950 high, the safety door's leaf 40 thick in a plane 220 outside the moving platen, shut from 150 before the die-mounting face to the toggle end and opening 2375"
+    }
+  ],
+  "estimated": [
+    "platen thicknesses 250 and 515 mm (the pack's estimates); the 194.5 and 60 mm printed under the platens in the die-mounting diagram are read as the depth of the fixed platen's feet and of the moving platen's shoes, the 200 mm circle as the bore the sleeve's flange sits in",
+    "T-slots: only their centre lines are published. Their section (28 mm throat, 48 x 28 mm head, 46 mm deep), that the upright ones run the platen's height and the level ones in from each edge, and the lands between them are drawn",
+    "the fixed platen's feet, shims and tie-bar collars; hexagonal tie-bar nuts 320 mm across the corners; the sleeve's retainer",
+    "the moving platen's casting behind its face: rim, hub, webs and the cored sides; bushings; shoes 200 mm wide; the lugs and pins the toggle links hold; four posts and the 420 x 420 x 90 mm ejector plate; four 36 mm ejector rods 120 / 100 mm off the centre (the published hole pattern is not taken)",
+    "the toggle's links, drawn as four straight bars fixed to the moving platen: 140 x 70 mm in section, 1480 mm from the lug's pin (a 170 mm eye on it), 265 to 335 mm either side of the machine centre inside the tie bars, their ends inside the covers' mouth at every die height (155 mm in with the least die shut, 90 mm short of the link housing with the thickest die open). A picture only: the real links fold as the platen moves and cannot ride one sliding joint; the cell's collision envelope has nothing in that space (botrail's die_casting_machine stands no toggle-link volume between the moving platen and the toggle end), and the URDF gives the bars no collision",
+    "the bed's section, ribs and pads; the ways the moving platen rides, 160 mm over the bed",
+    "the sleeve: 150 mm outside (the envelope's), the 90 mm tip's bore, from 560 mm behind the die-mounting face to the face; the pour hole as a 90 x 70 mm opening 290 to 380 mm behind the face, with a rim",
+    "the plunger behind its tip: tip 110 mm long, 60 mm rod, coupling, the shot cylinder's 100 mm rod",
+    "the whole injection end: base, C-frame cheeks, cylinder head and gland, a 360 mm barrel with four tie rods, a 430 mm intensifier, the valve block, three gas bottles in a rack, the block the accumulator stands on; the accumulator's 400 mm shell, bands and valve guard under the published top",
+    "the toggle end: sheet covers 20 mm thick with windows and hatch outlines, the mouth in their front (880 x 1100 mm) and the trunk behind it, the crosshead and its guide rods standing still in it, the roof, the recessed tail with the tie bars' nut covers and the die-height adjustment's gear and motor",
+    "the hydraulic unit behind the helper-side cover: tank, motor, pump, filter, breather; the cover itself as posts, rails, sheet and windows 1750 mm high (only its distance N from the machine centre is published)",
+    "the control panel's doors, handles, main switch, vents and the operator's panel on its first door (screen, buttons, emergency stop); the pocket 80 mm deep on its machine side that the open door's leaf runs into",
+    "the safety door's leaf: 70 mm frame members, two mullions, sheet below and polycarbonate above, a handle; its two rails and their brackets",
+    "every colour: none is a maker's livery"
+  ],
+  "not_drawn": [
+    "the folding of the toggle links: straight bars stand in for them (see estimated), and the crosshead and its guide rods stand still in the covers' mouth",
+    "the die",
+    "peripheral devices the catalogue pairs with the machine — ladle (USL-05), sprayer (USP-51), extractor (ULE-05), tip lubrication unit: a cell stands its own",
+    "the free-standing operation panel beside the fixed platen (the envelope has no box for it; the screen and buttons are drawn on the control panel instead), the optional helper-side door and fence",
+    "hoses, cables and cable carriers; logos and nameplates"
+  ]
+}

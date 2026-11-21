@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>UBE UB850iS2 reference model</title>
+<style>body{margin:0;font:14px system-ui;overflow:hidden}.panel{position:absolute;top:18px;left:18px;background:#fffE;border:1px solid #ddd;border-radius:10px;padding:16px;max-width:360px}h1{font-size:19px;margin:0 0 8px}p{color:#54616d}button{margin:4px;padding:6px}label{display:block;margin-top:8px}</style>
+<div class="panel"><h1>UBE UB850iS2</h1><p>Independently authored reference geometry from the published catalogue's numbers. Castings, covers, the shot end and the hydraulic unit are estimated; the toggle's link bars are a picture only, outside the collision envelope (see README).</p>
+<div><button id="iso">Perspective</button><button id="side">Side</button><button id="front">Front</button><button id="top">Top</button><button id="bottom">Bottom</button></div>
+<label>Clamp <input data-joint="clamp" type="range" min="0" max="1.31" step="0.001" value="0"></label>
+<label>Eject <input data-joint="eject" type="range" min="0" max="0.125" step="0.001" value="0"></label>
+<label>Shot <input data-joint="shot" type="range" min="0" max="0.75" step="0.001" value="0"></label>
+<label>Door <input data-joint="door" type="range" min="0" max="2.375" step="0.001" value="0"></label></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/","@botrail/authoring/":"./node_modules/@botrail/authoring/"}}</script>
+<script type="module">
+import {definition} from './model.mjs';
+import {referenceScene} from '@botrail/authoring/reference-model.mjs';
+import {mountAuthoring} from '@botrail/authoring/viewer.mjs';
+const model=referenceScene(definition());
+const shell=mountAuthoring(model.root,{iso:[-0.6,-1.5,0.7]});
+const values={};
+for(const input of document.querySelectorAll('input[data-joint]'))input.addEventListener('input',()=>{
+  for(const joint of input.dataset.joint.split(' '))values[joint]=Number(input.value);
+  model.pose(values);shell.render();
+});
+window.reference=model;
+</script></html>
