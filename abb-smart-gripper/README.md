@@ -3,7 +3,7 @@
 参照実機: **ABB Smart Gripper の Servo 構成**(IRB 14000 / IRB 14050 "YuMi" 用の電動平行グリッパ)に、同梱の指
 (getting-started fingers)を付けた状態。真空・カメラつきの構成は含まない。CC0-1.0。
 メーカーの CAD・メッシュ・図面・写真・ロゴは取り込まず、公表されている数値と、CAD に定規を当てて読んだ寸法から形を一から著作した。
-カタログ ID は `abb/smart-gripper/servo/r1`(`gripper.parallel`、公開前)。
+カタログ ID は `abb/smart-gripper/servo/r1`(`gripper.parallel`)。
 
 公開されている YuMi の記述(kth-ros-pkg/yumi ほか)のグリッパのメッシュはメーカー CAD のテッセレートで、メーカーの再配布許諾が
 見つからない。このモデルはその代わりに置く参照モデルで、ロボット本体は [abb-irb14000](../abb-irb14000)。
