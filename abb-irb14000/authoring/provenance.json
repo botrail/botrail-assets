@@ -1,0 +1,47 @@
+{
+  "reference": "ABB IRB 14000-0.5/0.5 YuMi dual-arm collaborative robot (two 7-axis arms on one body with the controller inside it), without grippers",
+  "inspected": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK106354A3254&LanguageCode=en&DocumentPartId=&Action=Launch",
+      "use": "IRB 14000 YuMi data sheet 9AKK106354A3254 (2021-03) — numbers only: IRB 14000-0.5/0.5, reach 559 mm, payload 500 g, 14 axes, protection IP30 and clean room, table mounting, integrated IRC5, max TCP velocity 1.5 m/s, pose repeatability 0.02 mm, robot base 399 x 496 mm, robot toes 399 x 134 mm, weight 38 kg; axis working ranges 1: -168.5..+168.5, 2: -143.5..+43.5, 7: -168.5..+168.5, 3: -123.5..+80, 4: -290..+290, 5: -88..+138, 6: -229..+229 deg and axis max speeds 180 deg/s (axes 1, 2, 7, 3) and 400 deg/s (axes 4, 5, 6). The sheet carries the maker's standard clause against reproduction: its drawings, pictures and text are not reproduced"
+    },
+    {
+      "url": "https://arxiv.org/abs/2505.23111",
+      "use": "A. J. Elias and J. T. Wen, 'Redundancy Parameterization of the ABB YuMi Robot Arm' (2025), eq. 4 — the arm's product-of-exponentials parameters, given for the single-arm IRB 14050 that carries the same arm: joint axes z, y, z, y, x, y, x in the arm's zero-pose frame, the offsets between them -30x, +30x, 40.5x + 251.5z, 40.5z, 265x with 27z at the wrist, 27z, and 36x to the tool flange, tool frame R(y, 90 deg); joint limits as the data sheet. As printed the sixth offset reads 265x + 27z, which does not give the zero-pose tool position (341.5, 0, 598) mm that the authors' public code (github.com/rpiRobotics/yumi-ik) compares with the maker's simulator; with the wrist's axis 27 mm under the forearm's (265x - 27z), as the CAD has it, it does (598 = 392 in this arm frame + 206, the IRB 14050's foot under the point this model calls the arm base)"
+    },
+    {
+      "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK106930A6607&LanguageCode=en&DocumentPartId=&Action=Launch",
+      "use": "The maker's published CAD of the IRB 14000 (ACIS, rev01), as a measuring instrument only — nothing of its surfaces is in this repository. Read off it with a rule: the base frame's origin 100 mm above the mounting plane and the body's extents about it (360.7 behind, 134.9 ahead, 199.7 either side, 470.85 above); where each arm's first axis passes ((53.55, +-72.5, 414.92) mm) and how the arm frames stand (60 deg forward of the vertical, 20 deg outward, rolled 41.23 deg about the axis); that the two arms are one arm twice, not mirror images; the joint axes of the paper within 0.2 mm, the shoulder 100 mm up the first axis, the wrist's 27 mm on the side written in model.mjs, the tool flange's mounting face 341.5 mm along the arm and its rim 347.0; each link's extents in the arm frame and the radii of its cylinders about the joint axes (socket 66, collar 61, shoulder 47, elbow waist 36.4, tool flange 31.5)"
+    },
+    {
+      "url": "https://github.com/kth-ros-pkg/yumi",
+      "use": "A public ROS description of the robot whose meshes are a tessellation of the maker's CAD, used as an instrument only — no mesh, vertex or file of it is in this repository. (1) Forward kinematics of this model against its URDF over 400 random postures with the same joint angles: the flanges agree within 1.75 mm (right arm) and 3.2 mm (left arm), the tool axes within 0.19 deg, the differences being that description's own (an elbow offset of 41.88 where 40.5 is meant, a left arm base that is not the right one's mirror). (2) Rule measurements of the body: the two rails either side of the column (from 340 behind to the toes' 134.9 ahead, their tops falling from 107 to 37 mm over the base frame and some 12 mm to the outside, their outer faces drawing in from 199.5 to 178), the ramp between them (100 at the column to 31 at the block's front edge), the column (110 either side, its front 127 behind the origin), the window of the louvres in the block's sides, and the chest section by section at fifteen stations from its rear to the sockets — the half-width where it is widest (105.5 at the rear, 122.5 to 126 from 325 behind on) and the height of that (356 rising to 390), the top (416.5 at the rear, 466.5 to 470 from 280 behind on), the underside ahead of the column (284 rising to 310.5), and how square each half of the section is (exponents 3.1 to 3.4 above, 2.2 to 3.1 below, of a superellipse fitted to it within 2 to 3 mm). (3) Rule measurements of the arm's links in the arm frame: the collar drawn in from 61 to a 45.5 mm waist 38 mm up; the halves of the shoulder's and the elbow's hinges (radius 47 to 48, meeting 6 to 12 mm off the arm's middle, the elbow's waist from -12, each half drawn in to its end as a cone: the shoulder's from 60 off the middle to 39 to 40 at 78, the elbow's from 50 to 29 at 78) and that each half's web to its sleeve keeps to its own side of the plane where the halves meet; the sleeves of the upper arm (165 to 271 mm up the axis, 34 x 43 growing to 55 x 52 and back to 49 x 48 half-extents) and the forearm (104 to 202, 41 x 35 growing to 47 x 45), the upper arm's end (271 to 300, 47 to 48) and the forearm's (204 to 228, 41 to 44 across and 37 to 41 high); at the wrist the side plate on +y at six stations (its inner face 27 to 33.5 off the middle, its outer face standing out from 49 to 66, lower the further out), its ear about the wrist's axis (35 drawn in to 25 at 69), the wrist's drum (33 to 35), the cone toward -y (38 at 36 off the middle to 18 at 69), the housing at eleven stations (from 241 to 333 along, 332 to 433 high, 40 toward -y and 27 toward +y, its top a dome some 70 from the wrist's axis) and the tool flange's disc (from 333 to its face at 341.5). (4) The finished picture against it, both in the maker's calibration position and with one axis moved from it: the least distance from each link to the body (29.8 to 83.6 mm on the description) is 0 to 6 mm less on this model; the chest's half-width agrees within some 4 mm between 300 and 460 high; the sleeves of the upper arm and the forearm stand 7 to 9 mm apart at the elbow's upper limit on the description, 4.4 mm on this model"
+    },
+    {
+      "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC052982-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+      "use": "Product specification 3HAC052982-001 — two numbers only: the 571 on its dimension drawing (the height over the mounting plane; the CAD measures 570.85) and the tool flange's '4 x 2.9 thru holes for M2.5 screws', which this model states and does not draw. The document forbids reproduction without the maker's permission: no drawing, view or sentence of it is reproduced"
+    },
+    {
+      "url": "https://www.manualslib.com/manual/1597471/Abb-Irb-14000.html?page=49",
+      "use": "Operating manual 3HAC052986-001 revision E, section 4.2 'Calibration scale and correct axis position' — the calibration position's axis angles only: axes 1 to 6 = 0, -130, 30, 0, 40, 0 deg and axis 7 = -135 deg (ROB_R) / +135 deg (ROB_L). Used as calibrationPose(): the posture the tests hold clear of collision and the viewer opens in. Not a dimension source"
+    }
+  ],
+  "estimated": [
+    "every surface between the measured sections: the chest and the wrist's housing as superellipse sections joined along x, the webs between a hinge's half and a sleeve as the convex body about the sleeve's end ring and the half's drum, the side plate as the convex body through its measured stations, the dark covers on the hinges' ends",
+    "the sleeves as round: the real ones are 3 to 9 mm wider across the arm than along it, and these carry the mean radius (so the folded elbow's sleeves stand closer than the real ones)",
+    "which surfaces are soft padding and which hard shell: the sleeves of the roll joints are drawn as padding, the hinges, webs and wrist as shell — the real arm's padding covers more of it and follows no such line",
+    "the body besides the chest: the block's chamfered foot, the flat faces and rounded edges of the rails and their straight rear cut, the ramp as one plane-sided wedge, the column's rounded corners, the sockets as plain drums of the measured radius (the real chest blends into them), a dark seam where an arm leaves its socket",
+    "the louvres (three slots a side inside the measured window) and the dark panel on the column's back: placeholders for vents and a service cover whose real outline is not taken — the real back has a recessed connector bay, here flat",
+    "every colour and finish: a light grey shell and graphite padding after the robot's general look, not the maker's colour codes",
+    "the tool flange as a plain disc 63 mm across ending at the mounting face: its rim 5.5 mm beyond that face, its four screw holes, guide pin and pad connector are not drawn and not declared as an interface; the side plate's inner face as one plane 32.5 off the middle where the real one steps from 27 to 33.5",
+    "link masses, centres of mass and inertias: none are published per link, so none are in the URDF (38 kg is the whole robot)",
+    "joint effort limits: none published, none in the URDF"
+  ],
+  "not_drawn": [
+    "grippers (ABB Smart Gripper: a separate package) and the flange's holes, pin and connector",
+    "air hoses and cables, the connectors, switches and lamps on the body, the FlexPendant",
+    "logos, nameplates, labels",
+    "the single-arm IRB 14050"
+  ]
+}

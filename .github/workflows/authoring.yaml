@@ -15,6 +15,7 @@ on:
       - 'kuka-kmp-3000p/**'
       - 'haas-vf-2/**'
       - 'ube-ub850is2/**'
+      - 'abb-irb14000/**'
       - 'onrobot-rg6/**'
       - 'onrobot-rg2/**'
       - 'robotiq-ax-series-base/**'
@@ -50,6 +51,7 @@ on:
       - 'kuka-kmp-3000p/**'
       - 'haas-vf-2/**'
       - 'ube-ub850is2/**'
+      - 'abb-irb14000/**'
       - 'onrobot-rg6/**'
       - 'onrobot-rg2/**'
       - 'robotiq-ax-series-base/**'
@@ -88,7 +90,7 @@ jobs:
         shell: bash
         run: |
           npm --prefix authoring ci --ignore-scripts --no-audit --no-fund
-          for asset in mid-360 vacuum-gripper-ecbpi weld-gun-x16005 universal-robots-ur-series onrobot-rg6 ewellix-liftkit-ur620 workshop-shapes kuka-kr210-l150 mir250 mir1350 fanuc-m410ic-185 toyota-sae160 kuka-kmp-3000p haas-vf-2 ube-ub850is2; do
+          for asset in mid-360 vacuum-gripper-ecbpi weld-gun-x16005 universal-robots-ur-series onrobot-rg6 ewellix-liftkit-ur620 workshop-shapes kuka-kr210-l150 mir250 mir1350 fanuc-m410ic-185 toyota-sae160 kuka-kmp-3000p haas-vf-2 ube-ub850is2 abb-irb14000; do
             (cd "$asset/authoring" && npm ci --ignore-scripts --no-audit --no-fund)
           done
       - name: Shared helpers
@@ -161,6 +163,11 @@ jobs:
         run: |
           npm --prefix ube-ub850is2/authoring test
           npm --prefix ube-ub850is2/authoring run check
+
+      - name: ABB IRB 14000 YuMi kinematics, published limits and collisions clear at the calibration position
+        run: |
+          npm --prefix abb-irb14000/authoring test
+          npm --prefix abb-irb14000/authoring run check
 
       - name: DAIHEN CM-7403 geometry and legacy compatibility
         run: |

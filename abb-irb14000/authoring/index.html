@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>ABB IRB 14000 YuMi reference model</title>
+<style>body{margin:0;font:14px system-ui;overflow:hidden}.panel{position:absolute;top:18px;left:18px;background:#fffE;border:1px solid #ddd;border-radius:10px;padding:16px;max-width:340px}h1{font-size:19px;margin:0 0 8px}p{color:#54616d;margin:6px 0}button{margin:4px 4px 4px 0;padding:6px}label{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center;margin-top:6px}</style>
+<div class="panel"><h1>ABB IRB 14000 YuMi</h1><p>Independently authored reference geometry: the data sheet's figures, an open paper's kinematic parameters and dimensions measured off the maker's CAD. Shells are estimated; no grippers (see README).</p>
+<div><button id="iso">Perspective</button><button id="side">Side</button><button id="front">Front</button><button id="top">Top</button><button id="bottom">Bottom</button></div>
+<div><button data-pose="calibration">Calibration posture</button><button data-pose="work">Over the work</button><button data-pose="zero">Zero</button></div>
+<p>Right arm (the left one mirrors it):</p>
+<label>Axis 1 <input data-axis="1" type="range" min="-168.5" max="168.5" step="0.5" value="0"></label>
+<label>Axis 2 <input data-axis="2" type="range" min="-143.5" max="43.5" step="0.5" value="0"></label>
+<label>Axis 7 <input data-axis="7" type="range" min="-168.5" max="168.5" step="0.5" value="0"></label>
+<label>Axis 3 <input data-axis="3" type="range" min="-123.5" max="80" step="0.5" value="0"></label>
+<label>Axis 4 <input data-axis="4" type="range" min="-290" max="290" step="1" value="0"></label>
+<label>Axis 5 <input data-axis="5" type="range" min="-88" max="138" step="0.5" value="0"></label>
+<label>Axis 6 <input data-axis="6" type="range" min="-229" max="229" step="1" value="0"></label></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/","@botrail/authoring/":"./node_modules/@botrail/authoring/"}}</script>
+<script type="module">
+import {definition} from './model.mjs';
+import {referenceScene} from '@botrail/authoring/reference-model.mjs';
+import {mountAuthoring} from '@botrail/authoring/viewer.mjs';
+const model=referenceScene(definition());
+const shell=mountAuthoring(model.root,{iso:[1.4,-1.1,0.7]});
+const inputs=[...document.querySelectorAll('input[data-axis]')],deg=Math.PI/180;
+// The left arm is the right one mirrored: the roll axes (1, 7, 4, 6) turn the other way.
+const mirrored=new Set(['1','7','4','6']);
+function apply(){
+  const pose={};
+  for(const input of inputs){
+    const q=Number(input.value)*deg,axis=input.dataset.axis;
+    pose[`right_joint_${axis}`]=q;pose[`left_joint_${axis}`]=mirrored.has(axis)?-q:q;
+  }
+  model.pose(pose);shell.render();
+}
+// Right-arm axis angles (deg). `work`: both flanges pointing down 0.25 m over the mounting plane, 0.40 m ahead, 0.12 m either side.
+const POSES={zero:{},calibration:{1:0,2:-130,7:-135,3:30,4:0,5:40,6:0},work:{1:96.2,2:-49,7:-114.4,3:12.4,4:54.2,5:-45.9,6:-102.1}};
+function setPose(name){for(const input of inputs)input.value=POSES[name][input.dataset.axis]??0;apply();}
+for(const input of inputs)input.addEventListener('input',apply);
+for(const button of document.querySelectorAll('button[data-pose]'))button.onclick=()=>setPose(button.dataset.pose);
+setPose('calibration');
+window.reference=model;window.setPose=setPose;
+</script></html>
