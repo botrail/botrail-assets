@@ -4,7 +4,7 @@
 グリッパは含まない。CC0-1.0。
 メーカーの CAD・メッシュ・図面・写真・ロゴは取り込まず、公表されている数値、公開論文の運動学、CAD に定規を当てて読んだ寸法から
 形を一から著作した。
-カタログ ID は `abb/irb14000/irb14000-05-05/r1`(`manipulator.dual_arm`、公開前)。
+カタログ ID は `abb/irb14000/irb14000-05-05/r1`(`manipulator.dual_arm`)。グリッパは [abb-smart-gripper](../abb-smart-gripper)。
 
 公開されている YuMi の記述(OrebroUniversity/yumi、kth-ros-pkg/yumi ほか)のメッシュはメーカー CAD のテッセレートで、
 メーカーの再配布許諾が見つからない。このモデルはその代わりに置く参照モデルである。

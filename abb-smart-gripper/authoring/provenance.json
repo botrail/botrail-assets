@@ -1,0 +1,31 @@
+{
+  "reference": "ABB Smart Gripper for the IRB 14000 / IRB 14050 YuMi, servo configuration (no vacuum module, no camera), with the pair of getting-started fingers that comes with it",
+  "inspected": "2026-12-06",
+  "sources": [
+    {
+      "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC052982-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+      "use": "Product specification IRB 14000, 3HAC052982-001, chapter 2 'Grippers' — numbers only. Specification: travel length 0 to 50 mm (at most 25 mm a finger), maximum speed 25 mm/s, position repeatability +-0.05 mm, gripping direction inward or outward, maximum gripping force 20 N at a gripping point 40 mm from the finger flange, external force 15 N, force accuracy +-3 N, 24 V DC and at most 9 W, IP30; five configurations (servo; servo + one vacuum module; servo + two; servo + vision; servo + vision + vacuum), the same gripper for the IRB 14050, fitted to either arm. Load data: weight 215 g without fingers and 230 g with them, maximum load 285 g and 270 g (the arm's 500 g less the gripper), centre of gravity without fingers (8.7, 12.3, 49.2) mm and moments of inertia 0.00017 / 0.00020 / 0.00008 kg m2 in the tool flange's frame, the tool frame left on the flange. Dimensions written on its drawings: body 83 x 69 mm, 83.7 mm from the tool flange to the finger flange, 136 mm overall with the fingers, the opening 23.4 mm across, the finger flanges' two rows of holes 13 mm apart, the vacuum cups' axis 37.5 mm from the tool flange and 18.5 mm off the middle; the getting-started finger 52.14 x 35.38 x 21.16 mm; mounting by three M2.5 x 8 screws and a guide pin, an 8-pin spring-loaded connector and an air hose. The document forbids reproduction without the maker's permission: no drawing, view or sentence of it is reproduced"
+    },
+    {
+      "url": "https://github.com/kth-ros-pkg/yumi",
+      "use": "A public ROS description of the robot whose gripper meshes are a tessellation of the maker's CAD, used as a measuring instrument only — no mesh, vertex or file of it is in this repository. (1) Read off it with a rule: the body's outline at 24 stations along the tool axis (each fitted with a superellipse, half by half: its two half-lengths and exponents), the nose's top 93.1 mm from the flange, the opening's outline (61.5 mm long, corners rounded by 8) and its floor 80.7 mm from the flange, the nose's wall some 2 mm thick with a hollow under its edge, the flat pad about the port in each end (its plane's normal 15 deg off the end's, through (38.8, 15.6, 38) mm, an oval 15 up and down that stands at most 2.5 mm proud toward +y) and the port's ring of 6.8 mm radius, a finger's foot, screw heads, neck and blade section by section. (2) Its URDF: the fingers' joints 6.5 mm either side of the middle on the finger flange's face, one finger the other turned half round, and the gripper's frame on the arm's last link — which is this repository's abb-irb14000 tool flange frame, with no offset or turn. (3) The finished picture against it, in one frame: the body's outline within +1.1 / -1.4 mm (mean 0.4 mm or less) from 1 to 78 mm up, the nose's top within 0.7 mm on average, a finger within 0.8 mm but for its neck (up to 2 mm thicker); and what collides against it: the real surface stands at most 0.55 mm outside the body's shapes, 0.8 mm outside a blade's, 1.8 mm at the fillet of a finger's root, inside the opening. (4) The gripper on the arm as the wrist bends back (axis 5 negative): on that description the gripper's base clears the forearm's side plate by 5.6 mm at -50 deg, 3.0 mm at -60 deg, 1.3 mm at -70 deg and nothing from -80 deg to the stop at -88 deg; with this repository's abb-irb14000 the pictures meet at -70 deg and the collision shapes from -49 deg on"
+    }
+  ],
+  "estimated": [
+    "every surface between the measured sections: the shell as superellipse sections joined along the tool axis, the nose's inner surface as the outer one 2 mm in and down, the hollow's floor as one dark plate, the pad as a plane-faced oval solid standing in the shell, a finger's neck and blade as convex bodies about balls at the measured stations (so the neck is up to 2 mm thicker than the real one, which is hollowed at its back)",
+    "the foot of a finger at the end that passes the opening's corner: measured it reaches -5.7 mm in the finger's frame, where at full travel it stands as far out as the nose's inner wall; here it stops at -4.9 mm so that nothing drawn of a finger stands in the nose's wall anywhere in its travel",
+    "the carriages under the fingers: a plain metal block between the floor and each finger's foot, 3 mm high; the mechanism in the hollow is not known",
+    "the dark lines: one about the shell 2.3 to 3 mm from the flange and one up each end, after the real shell's parting lines, whose exact course is not taken",
+    "every colour and finish: a light grey shell, mid-grey fingers and black screws after the gripper's general look, not the maker's colour codes",
+    "the fingers' masses, centres of gravity and inertias: only the pair's 15 g is published, so the finger links carry none and the body carries the published figures for the gripper without fingers; the principal axes of its inertia are taken along the frame's axes, and the sign of the centre of gravity's x cannot be checked against a shape that is symmetric in x",
+    "what collides: boxes and cylinders about the picture, not a certified envelope; a finger's shapes stop 0.1 mm short of its gripping face so that the shut gripper is not reported as its two fingers meeting",
+    "the joint's effort limit as the published maximum gripping force, its velocity limit as the published maximum speed of a finger"
+  ],
+  "not_drawn": [
+    "the mounting face's screw holes, guide pin, pad connector and air port; the finger flanges' threaded holes and pin holes",
+    "the pockets in the backs of the fingers and their locating pins",
+    "logos, nameplates, labels",
+    "cables and hoses",
+    "the vacuum modules, suction cups and the camera of the other configurations"
+  ]
+}

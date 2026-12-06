@@ -51,7 +51,8 @@ gun = bt.Robot.from_catalog("weld-gun-x1")  # カタログ ID (下表の右列) 
 | [kawasaki-bx250l](./kawasaki-bx250l) | 6軸アーム＋平行リンクの参照モデル | Kawasaki BX250L-B001 / GUN BRACKET 160 | `kawasaki/bx/bx250l-b001/r2` (詳細外観 r3 準備中・未公開) |
 | [fanuc-m410ic-185](./fanuc-m410ic-185) | 4軸パレタイザ、鋳物腕・前面の立体凹部・開口ペデスタル・平行リンクを持つ参照モデル | FANUC M-410iC/185 (ペデスタル形) | `fanuc/m410ic/m410ic-185/r2` (公開前、旧外観は r1) |
 | [fanuc-sr-3ia](./fanuc-sr-3ia) | 4軸スカラロボット、J3 直動のボールねじスプラインとケーブルホースの参照モデル | FANUC SR-3iA (床置き) | `fanuc/sr3ia/sr-3ia/r1` |
-| [abb-irb14000](./abb-irb14000) | 双腕協働ロボット(7 軸 × 2、グリッパなし)の参照モデル: 公開論文の運動学と実測した腕の取付姿勢、丸い外装とパッド、胴体のレールとつま先。較正位置でどのリンクも当たらない | ABB IRB 14000-0.5/0.5 YuMi | `abb/irb14000/irb14000-05-05/r1` (公開前) |
+| [abb-irb14000](./abb-irb14000) | 双腕協働ロボット(7 軸 × 2、グリッパなし)の参照モデル: 公開論文の運動学と実測した腕の取付姿勢、丸い外装とパッド、胴体のレールとつま先。較正位置でどのリンクも当たらない | ABB IRB 14000-0.5/0.5 YuMi | `abb/irb14000/irb14000-05-05/r1` |
+| [abb-smart-gripper](./abb-smart-gripper) | YuMi 用の電動平行グリッパ(片指 25 mm、同梱の指つき)の参照モデル: 樽形の殻と鼻先の開口、ポートまわりの座、公表の質量・重心・慣性。YuMi のフランジにそのまま重なる | ABB Smart Gripper (Servo) | `abb/smart-gripper/servo/r1` (公開前) |
 | [nimak-multiframegun](./nimak-multiframegun) | 片側開閉の取付参照モデル＋指定ボルト10本 | NIMAK 95.020.516 / P3U、BX-NIMAK-HW-A構成 | `nimak/multiframegun/95-020-516-p3u/r4` (詳細外観 r5 準備中・未公開) |
 | [universal-robots-ur-series](./universal-robots-ur-series) | 6軸協働ロボットの独自形状 | UR8 Long / UR15 / UR18 / UR20 / UR30 | `ur8-long` / `ur15` / `ur18` / `ur20` / `ur30` (r2) |
 | [onrobot-rg6](./onrobot-rg6) | 公式 STEP の実測寸法で作った筐体・ブラケット・リンク・キャリア・標準 EPDM。関節 0 で裸の指 160 mm、上限はパッドが接する角度、TCP はそこでのパッド中心、collision は各リンクの visual を包む | OnRobot RG6 v2 | `onrobot/rg/rg6/r5` (UR 接続構成、公開前。旧外観は r2 / r3、写真推定は r4) |

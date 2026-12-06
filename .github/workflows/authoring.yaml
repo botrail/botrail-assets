@@ -16,6 +16,7 @@ on:
       - 'haas-vf-2/**'
       - 'ube-ub850is2/**'
       - 'abb-irb14000/**'
+      - 'abb-smart-gripper/**'
       - 'onrobot-rg6/**'
       - 'onrobot-rg2/**'
       - 'robotiq-ax-series-base/**'
@@ -52,6 +53,7 @@ on:
       - 'haas-vf-2/**'
       - 'ube-ub850is2/**'
       - 'abb-irb14000/**'
+      - 'abb-smart-gripper/**'
       - 'onrobot-rg6/**'
       - 'onrobot-rg2/**'
       - 'robotiq-ax-series-base/**'
@@ -90,7 +92,7 @@ jobs:
         shell: bash
         run: |
           npm --prefix authoring ci --ignore-scripts --no-audit --no-fund
-          for asset in mid-360 vacuum-gripper-ecbpi weld-gun-x16005 universal-robots-ur-series onrobot-rg6 ewellix-liftkit-ur620 workshop-shapes kuka-kr210-l150 mir250 mir1350 fanuc-m410ic-185 toyota-sae160 kuka-kmp-3000p haas-vf-2 ube-ub850is2 abb-irb14000; do
+          for asset in mid-360 vacuum-gripper-ecbpi weld-gun-x16005 universal-robots-ur-series onrobot-rg6 ewellix-liftkit-ur620 workshop-shapes kuka-kr210-l150 mir250 mir1350 fanuc-m410ic-185 toyota-sae160 kuka-kmp-3000p haas-vf-2 ube-ub850is2 abb-irb14000 abb-smart-gripper; do
             (cd "$asset/authoring" && npm ci --ignore-scripts --no-audit --no-fund)
           done
       - name: Shared helpers
@@ -168,6 +170,11 @@ jobs:
         run: |
           npm --prefix abb-irb14000/authoring test
           npm --prefix abb-irb14000/authoring run check
+
+      - name: ABB Smart Gripper published sizes, pad and port, fingers clear of the nose through their travel
+        run: |
+          npm --prefix abb-smart-gripper/authoring test
+          npm --prefix abb-smart-gripper/authoring run check
 
       - name: DAIHEN CM-7403 geometry and legacy compatibility
         run: |

@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>ABB Smart Gripper (servo) reference model</title>
+<style>body{margin:0;font:14px system-ui;overflow:hidden}.panel{position:absolute;top:18px;left:18px;background:#fffE;border:1px solid #ddd;border-radius:10px;padding:16px;max-width:340px}h1{font-size:19px;margin:0 0 8px}p{margin:6px 0;color:#444}button{margin:3px 4px 3px 0;padding:6px 9px}label{display:block;margin-top:8px}input{width:100%}</style>
+<div class="panel"><h1>ABB Smart Gripper, servo module</h1><p>Independently authored reference geometry: the product specification's figures and dimensions measured off the maker's CAD. The surfaces between them are estimated; no vendor CAD, mesh, drawing or logo is used.</p>
+<div><button id="iso">Perspective</button><button id="side">Side</button><button id="front">Front</button><button id="top">Top</button><button id="bottom">Bottom</button></div>
+<label>Opening, a finger (mm) <input id="opening" type="range" min="0" max="25" step="0.5" value="12.5"></label></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/","@botrail/authoring/":"./node_modules/@botrail/authoring/"}}</script>
+<script type="module">
+import {definition} from './model.mjs';
+import {referenceScene} from '@botrail/authoring/reference-model.mjs';
+import {mountAuthoring} from '@botrail/authoring/viewer.mjs';
+const model=referenceScene(definition());
+const shell=mountAuthoring(model.root,{iso:[0.16,-0.2,0.2]});
+const input=document.getElementById('opening');
+function setOpening(mm){input.value=mm;model.pose({finger_joint:Number(mm)/1000});shell.render();}
+input.addEventListener('input',()=>setOpening(input.value));
+setOpening(12.5);
+// named openings for the screenshots: a finger's travel in mm
+const POSES={shut:0,half:12.5,open:25};
+window.reference=model;window.setOpening=setOpening;window.setPose=name=>setOpening(POSES[name]??Number(name));
+</script></html>
